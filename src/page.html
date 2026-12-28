@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 38'%3E%3Cpath d='M1 34 19 2l4 7L9 34Z' fill='%23266e61'/%3E%3Cpath d='M12 34 25 12l4 7-9 15Z' fill='%23c47745'/%3E%3Cpath d='m23 34 8-13 8 13Z' fill='%23873e5e'/%3E%3C/svg%3E">
+<meta name="description" content="Explore Sadie Hertzig’s PRISM model. See why three compounds were selected for a planned worm experiment and check the model against the literature.">
+<title>PRISM · From 6,625 compounds to three</title>
+<style>{{FONTS}}
+{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the study</a>
+<header><div class="wrap mast">
+<a class="brand" href="#main" aria-label="PRISM home"><svg viewBox="0 0 42 38" width="40" height="37" aria-hidden="true"><path d="M1 34 19 2l4 7L9 34Z" fill="#266e61"/><path d="M12 34 25 12l4 7-9 15Z" fill="#c47745"/><path d="m23 34 8-13 8 13Z" fill="#873e5e"/></svg>PRISM</a>
+<span class="author">Sadie Hertzig</span>
+<nav aria-label="Study sections"><a href="#selection">Selection</a><a href="#explore">Explorer</a><a href="#evidence">Results</a><a href="#methods">Methods</a></nav>
+<button class="save" id="save" aria-label="Save offline copy of the PRISM explorer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Save offline</span></button>
+</div></header>
+<main id="main" tabindex="-1">
+<div id="loading" class="wrap" role="status">Loading the model scores and checking the rankings…</div>
+<noscript>JavaScript is required to recalculate rankings.</noscript>
+<section class="wrap hero" aria-labelledby="headline">
+<div class="intro"><p class="eyebrow"><i></i> Computational biology &nbsp; / &nbsp; v0.6.6</p>
+<h1 id="headline">From 6,625 <br>compounds <br>to <em>three.</em></h1>
+<p class="lead">Which compounds might delay amyloid-related paralysis in <i>C. elegans</i> worms?</p>
+<p>A <a href="https://pubmed.ncbi.nlm.nih.gov/25851110/" target="_blank" rel="noopener">worm study</a> and my May 2026 post-onset CL2006 pilot found less paralysis with resveratrol. A <a href="https://pubmed.ncbi.nlm.nih.gov/15333514/" target="_blank" rel="noopener">25 mg human study</a> detected only trace unchanged resveratrol in plasma, and an underpowered <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4626244/" target="_blank" rel="noopener">Phase 2 Alzheimer’s trial</a> found no cognitive benefit despite measurable central metabolites. Whether low parent exposure limited clinical efficacy remains open. PRISM searches for non-phenolic compounds with resveratrol-like cellular signals and favorable predicted mammalian exposure; the three nominees now undergo prospective blinded testing.</p>
+<div class="actions"><a class="primary" href="#selection">Follow the selection <span>↓</span></a><a href="#evidence">Check the results</a></div>
+</div>
+<figure class="plot" aria-labelledby="map-title">
+<div class="plothead"><h2 id="map-title">The compound map</h2><span id="map-count"></span></div>
+<div class="seg" id="map-controls" role="group" aria-label="Map selection">
+<button data-map="all" aria-pressed="true">Catalog</button><button data-map="eligible" aria-pressed="false">Eligible pool</button><button data-map="short" aria-pressed="false">Shortlist</button></div>
+<div class="chart" id="map-box"><canvas id="map" aria-label="Scatterplot of mechanism and mammalian exposure. Each dot is one compound. The same values are accessible in the score explorer." role="img"></canvas></div>
+<div class="key"><span><i class="dot"></i>Compound</span><span><i class="dot plum"></i>Shortlisted</span><span><i class="diamond"></i>Nominee</span></div>
+<figcaption id="map-caption">Choose a dot to inspect its scores. Dashed lines mark the score thresholds.</figcaption>
+<div class="map-select" id="map-select" role="group" aria-label="Highlight a nominee"></div>
+<div id="map-read" aria-live="polite"></div></figure>
+</section>
+<section class="tint" id="selection"><div class="wrap block">
+<div class="chapter">01 &nbsp; / &nbsp; Selection</div>
+<h2>How the list got shorter</h2>
+<p class="deck">Each step keeps compounds that passed the previous one. Select a step to see why some dropped out.</p>
+<div class="funnel" id="steps" role="group" aria-label="Selection stages"></div>
+<div id="step-note" class="step-note" aria-live="polite"></div>
+<div class="subhead"><h3>Three nominees for the worm study</h3><span class="tag">Planned study</span></div>
+<p>Memantine ranked first (0.7736). I set it aside because <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0063874" target="_blank" rel="noopener">Xin et al. (2013)</a> already used it as a 10 mM millimolar reference comparator in CL4176 worms (100× our planned 100 µM dose). I selected the next three compounds, each from a distinct drug class.</p>
+<div class="picks" id="picks"></div>
+<p class="pick-note">Cutamesine ranked first for mechanism and 19th for exposure on the 30-compound shortlist. Vernakalant and ramelteon both ranked in the top five for exposure. Select a card to inspect its scores, or <a href="#sensitivity">stress-test whether changing the formula alters these three picks ↓</a></p>
+<details><summary>Pre-registered prospective criterion &amp; how this study corrects the May 2026 pilot</summary>
+<p><b>May 2026 pilot &amp; non-independence limitation.</b> In my preliminary May 2026 CL2006 pilot (100 µM resveratrol initiated after ≥50% paralysis onset across 3 plates × 30 worms per group in 0.1% ethanol), pooled Day-7 paralysis was 24.4% (22/90) versus 88.9% (80/90) in vehicle controls (pooled worm-level χ² = 76.11, φ = 0.65, n = 180). As noted in the paper’s limitations section, because worms sharing an agar plate experience common micro-environmental conditions and per-plate counts were not archived, a worm-level test treats co-housed worms as independent (<a href="https://pubmed.ncbi.nlm.nih.gov/20074371/" target="_blank" rel="noopener">Lazic 2010</a>), alongside unblinded scoring, mixed-age agar chunking and pooling dead with paralyzed worms—so those pilot counts are treated as motivating preliminary data here.</p>
+<p><b>54-plate blinded protocol &amp; two-gate test.</b> At Genspace, L4-synchronized CL2006 worms (expressing predominantly amino-truncated Aβ<sub>3–42</sub> in body-wall muscle; <a href="https://pubmed.ncbi.nlm.nih.gov/7568134/" target="_blank" rel="noopener">Link 1995</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/19574211/" target="_blank" rel="noopener">McColl et al. 2009</a>) are transferred after ≥50% paralysis onset onto six parent-blinded conditions (100 µM vernakalant, ramelteon, cutamesine, levobunolol, <i>trans</i>-resveratrol positive control and matched 0.2% water + 0.1% ethanol vehicle) across 3 staggered batches × 3 replicate plates of 30 worms (n = 9 plates/condition; 54 plates; N = 1,620 worms). Treating the <b>replicate plate</b> as the primary experimental unit with Holm–Bonferroni correction (two-sided α = 0.05) across the three candidates, a candidate succeeds only if it reduces Day-7 paralysis-plus-mortality relative to <b>both</b> Gate 1 (matched solvent vehicle) and Gate 2 (100 µM levobunolol, a high-human-B, low-A comparator). Dead and missing worms are logged separately; because vernakalant blocks Na<sup>+</sup>/K<sup>+</sup> channels, any paralysis shift on vernakalant requires follow-up wild-type N2 motility verification to separate Aβ proteostasis rescue from altered muscle excitability.</p></details>
+</div></section>
+<section class="wrap block" id="explore">
+<div class="chapter">02 &nbsp; / &nbsp; Score explorer</div><h2>What drives a compound’s rank?</h2>
+<p class="deck"><b>Mechanism (A)</b> asks whether a compound resembles resveratrol across selected target and transcriptional signals. <b>Exposure (B)</b> estimates relative mammalian absorption, distribution and metabolic persistence. The two scores are distinct rather than orthogonal (Pearson r = −0.271 across the catalog), and √(A × B) acts as a soft AND-gate. <a href="#methods">Walk through the math and data ↓</a></p>
+<div class="filters"><label>Compound group<select id="pool"></select></label>
+<label>Rank by<select id="sort"><option value="j">PRISM combined</option><option value="a">Mechanism only</option><option value="b">Exposure only</option></select></label>
+<label>Search this group<input type="search" id="query" placeholder="Name or connectivity key" autocomplete="off"></label>
+<button id="reset">Reset</button></div>
+<div class="quick" id="quick"><span>Jump to</span></div>
+<div class="explorer">
+<div class="list-side">
+<div class="subhead"><h3 id="list-title">Ranked compounds</h3><button id="csv" class="textbtn">Export CSV ↓</button></div>
+<table class="ranked"><caption class="sr">Ranks within the selected group, with A for mechanism and B for exposure</caption><thead><tr><th>Rank</th><th>Compound</th><th title="Mechanism">A</th><th title="Exposure">B</th><th>Joint</th></tr></thead><tbody id="results"></tbody></table>
+<div id="none" hidden><p>No matches in this group.</p><button id="widen">Search all 6,625</button></div>
+<div class="pager"><button id="prev">← Prev</button><span id="page" role="status"></span><button id="next">Next →</button></div>
+<p class="hint">A = mechanism &nbsp;·&nbsp; B = mammalian exposure<br>Search preserves group ranks. Select a name to see the calculation.</p>
+</div>
+<aside class="profile" tabindex="-1" id="detail" aria-label="Selected compound"></aside>
+</div>
+</section>
+<section id="evidence" class="tint"><div class="wrap block">
+<div class="chapter">03 &nbsp; / &nbsp; Retrospective results</div>
+<h2>Could PRISM find known hits?</h2>
+<p class="deck">I counted a hit when a published worm Aβ study reported reduced or delayed paralysis. Studies vary in strain (such as inducible CL4176 versus constitutive CL2006), dose and timing, and none tested our exact post-onset Day-7 protocol. Most catalog compounds are unlabeled rather than confirmed negatives.</p>
+<h3>Discovery group at the top 5%</h3>
+<div class="headline-stats"><div><strong>4 <i>of</i> 11</strong><span>known hits in PRISM’s top 293</span></div><div><strong>0.55</strong><span>hits expected in a random 293</span></div><div><strong>7.28×</strong><span>enrichment (95% interval 1.82×–12.74×)</span></div></div>
+<p class="hint">The discovery group includes all 5,865 compounds passing the three non-resveratrol chemistry rules (0 phenolic OHs, Tanimoto &lt; 0.20, distinct scaffold), where only 7 of Exposure B’s 8 traits vary (the 22% phenolic Phase II rule is 1.00 for all 5,865). Published hits account for 1.37% of the top 293. Setting aside memantine (a 10 mM CL4176 reference comparator; <a href="https://pubmed.ncbi.nlm.nih.gov/23675513/" target="_blank" rel="noopener">Xin et al. 2013</a>) still leaves PRISM ahead of Exposure at the top 5% (3 of 10 hits, 6.00×, versus 2 of 10, 4.00×).</p>
+<p class="finding">PRISM found <b>4 hits</b> in the top 293. Exposure alone found <b>3</b>. By halfway down the same two lists, exposure alone had found <b>10</b> and PRISM had found <b>7</b>. <a href="#why-exposure">Why did the lead change?</a></p>
+<section id="why-exposure" class="panel" aria-labelledby="why-title">
+<div class="kicker">Discovery group · 5,865 compounds</div>
+<h3 id="why-title">Why did exposure alone score higher overall?</h3>
+<p>Exposure alone ranked a published hit above an unlabeled compound in <b>76.5%</b> of comparisons. PRISM, which combines exposure with resveratrol-like activity, did so in <b>62.6%</b>. This measure is called AUROC and counts ties as half.</p>
+<div class="rank-story">
+<div class="story-text">
+<h4>Six hits rose. Five fell.</h4>
+<p>Adding the mechanism score moved cholecalciferol, metformin and lycopene into the top 293. Galantamine and nicotine fell out. Memantine made both lists.</p>
+<p>Once a hit falls below the cutoff, the top 5% count ignores how far it falls. AUROC still counts every unlabeled compound that passes it. <b>Nicotine, betaine and caffeine</b> each fell more than 3,500 places (−13,316.5 pairwise wins), outweighing the net +4,395 gain across the other eight hits.</p>
+<h4>Why did Axis A demote those three hits?</h4>
+<p><b>Betaine</b> (<a href="https://pubmed.ncbi.nlm.nih.gov/30065790/" target="_blank" rel="noopener">Leiteritz et al. 2018</a>) acts through cystathionine β-synthase (CBS), an enzyme absent from PRISM’s ten targets (target synergy 0.0000), and lacked a measured L1000 profile (shrunk estimate +0.0192).</p>
+<p><b>Nicotine</b> (<a href="https://pubmed.ncbi.nlm.nih.gov/34274434/" target="_blank" rel="noopener">Lu et al. 2021</a>) and <b>coffee/caffeine</b> (<a href="https://pubmed.ncbi.nlm.nih.gov/20805557/" target="_blank" rel="noopener">Dostal et al. 2010</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30781621/" target="_blank" rel="noopener">Du et al. 2019</a>, secondary pure-caffeine effect) protect worms through <code>skn-1</code>, the <i>C. elegans</i> functional analogue of PRISM’s top-weighted redox target <b>Nrf2</b> (base weight 1.00). Yet because they engage <code>skn-1</code> indirectly (for example via nicotinic acetylcholine receptors) rather than as direct human KEAP1/Nrf2 biochemical agonists, PRISM’s structure-based Nrf2 classifier placed both at 0.153 (19th percentile, below the catalog median gate → 0 Nrf2 credit), while their consensus human cell-line L1000 signatures moved opposite to resveratrol (z = −4.78 and −6.48 → L = 0).</p>
+</div>
+<figure class="moves" aria-labelledby="moves-title">
+<h4 id="moves-title">How each published hit moved</h4>
+<div class="move-key"><span><i class="from"></i> Exposure alone</span><span><i class="to"></i> PRISM combined</span></div>
+<div class="move-axis"><span>Rank 1</span><span>5,865</span></div>
+<div id="move-list" role="group" aria-label="Select a hit to compare its two ranks"></div>
+<figcaption>Higher ranks are on the left. The dashed line marks the top 5%. Select a name to see its scores.</figcaption>
+<div id="move-read" aria-live="polite"></div>
+</figure>
+</div>
+<p class="uncertain"><b>How sure are we?</b> With just 11 hits, either ranking could come out ahead. The paired 95% interval for exposure’s AUROC lead includes zero (−8.31 to +39.36 percentage points). Ten of 11 hits were marketed compounds, suggesting strong study-selection familiarity in the literature.</p>
+<details><summary>Does the result depend on which compounds we include?</summary>
+<p><b>Marketed drugs.</b> Only 35.1% (2,060 of 5,865) of the discovery group was marketed, versus 10 of 11 hits (90.9%). Simply tying all 2,060 marketed compounds ahead of unmarketed entries scored 0.7795 on AUROC—above both exposure (0.7647) and PRISM (0.6262)—yet cannot prioritize three compounds to test. Within the marketed discovery stratum alone, exposure still led PRISM on whole-list AUROC (0.7435 vs. 0.5852), as well as among measured-L1000 discovery compounds (0.7709 vs. 0.5851).</p>
+<p><b>Full 6,625-compound catalog (separate cohort).</b> Adding back the 760 phenolic and stilbene-like compounds restores 8 phenolic hits (including resveratrol, for 19 total). On that unfiltered catalog—where phenolic OH count can vary—simply counting phenolic OHs achieves 0.6731 AUROC, nearly matching Mechanism A alone (0.6780), while PRISM (0.5161) and Exposure B (0.4919) sit near chance because Exposure B penalizes phenolic soft spots. On the zero-phenol discovery cohort, phenol count is identically zero (AUROC 0.5000 by construction).</p>
+</details>
+<details><summary>Why is the average precision gap so large?</summary>
+<p>Average precision gives heavy weight to rank #1. Exposure placed galantamine (active at 10–50 µM in <a href="https://pubmed.ncbi.nlm.nih.gov/23675513/" target="_blank" rel="noopener">Xin et al. 2013</a>, outperforming 10 mM memantine) first among 5,865 compounds, which alone contributes 1/11 = 0.0909 of Exposure’s 0.0983 average precision. Because galantamine’s consensus L1000 profile was strongly anti-concordant with resveratrol (z = −8.67 → L = 0), PRISM ranked it 971st.</p>
+</details>
+<details><summary>Why keep both scores?</summary>
+<p>The prospective experiment asks a specific translational question: can non-phenolic drugs with resveratrol-like target/transcriptional signals and favorable predicted mammalian exposure rescue post-onset Aβ<sub>3–42</sub> paralysis better than a high-human-exposure, low-mechanism comparator (levobunolol)? Retrospective recovery of heterogeneous literature screens cannot settle that question; the blinded two-gate wet-lab test is designed to test it directly.</p>
+</details>
+</section>
+<div class="bench-head"><div><h3>Compare the rankings</h3><p id="bench-summary"></p></div><label>Benchmark group<select id="cohort"></select></label></div>
+<div class="panel">
+<div class="subhead"><h3>Known hits recovered</h3><div class="seg" id="cut-controls" role="group" aria-label="Top ranked fraction"><button data-cut="1" aria-pressed="false">1%</button><button data-cut="5" aria-pressed="true">5%</button><button data-cut="10" aria-pressed="false">10%</button><button data-cut="25" aria-pressed="false">25%</button></div></div>
+<div class="slider"><input id="cut" aria-label="Number of ranks included" type="range" min="1" max="5865" value="293"><output for="cut" id="cutlabel"></output></div>
+<div id="recovery"></div><p class="hint" id="cut-note" aria-live="polite"></p>
+<div class="divide"></div>
+<h3>Where do the hits appear?</h3>
+<p class="hint" id="curve-note">Read from left to right, starting with the highest score. Each step up marks another published hit. The vertical line follows the cutoff above. Select a point on the chart to change it.</p>
+<figure class="curve" aria-labelledby="curve-note">
+<div class="curve-key" id="curve-key"></div>
+<div id="curve-read" class="hint"></div>
+<div class="curve-area">
+<div class="curve-y"><span id="curve-max"></span><span id="curve-mid"></span><span>0</span></div>
+<svg id="curve" preserveAspectRatio="none" role="img" aria-label="Cumulative hits by fraction of the ranking. Exact ranks are provided in the published hits table."></svg>
+<div class="curve-x"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+</div><figcaption>Share of each ranking examined</figcaption>
+</figure>
+<div class="divide"></div>
+<h3>How well did each rule rank the whole group?</h3>
+<p class="hint">The dotted line marks chance (0.5). Whiskers show the reported 95% bootstrap intervals. Average precision (AP) rewards hits near the top.</p>
+<div id="auc"></div>
+<p class="hint" id="uncertainty"></p>
+<details><summary>See all metrics and simpler baselines</summary>
+<div class="scroll"><table id="metrics"></table></div>
+<p class="hint">“Marketed” uses the catalog’s “Launched” status. “Tied” means the count depends on which equally scored compounds come first. The marketed-only group omits the marketed rule.</p></details>
+</div>
+<div class="panel" id="ledger">
+<div class="subhead"><h3>Trace each published hit</h3><button class="textbtn" id="audit-csv">Export evidence ↓</button></div>
+<p class="hint" id="ledger-description"></p>
+<div class="scroll"><table id="sources"></table></div>
+<p class="hint">Each paper link supports the literature label. The positions come from PRISM. Highlighted ranks fall inside your selected cutoff. Select a compound to see its scores.</p>
+</div>
+</div></section>
+<section class="wrap block methods" id="methods">
+<div class="chapter">04 &nbsp; / &nbsp; Methods &amp; sources</div>
+<h2>How does PRISM score a compound?</h2>
+<p class="deck">Resveratrol reduced paralysis in <a href="https://pubmed.ncbi.nlm.nih.gov/25851110/" target="_blank" rel="noopener">CL2006 worms</a>, whereas humans absorb an oral dose well (~70%) yet leave <a href="https://pubmed.ncbi.nlm.nih.gov/15333514/" target="_blank" rel="noopener">only trace unchanged parent in plasma</a>. PRISM ranks compounds on similarity to resveratrol cellular biology (A) and predicted mammalian persistence (B). Mammalian B looks ahead to future translation and cannot confirm uptake across the <i>C. elegans</i> cuticle.</p>
+<div class="worked-head">
+<label>Worked example<select id="example"></select></label>
+<div><p id="takeaway" aria-live="polite"></p><a id="show-data" href="#data-sources">Where the data came from ↓</a></div>
+</div>
+<div class="score-pair">
+<article class="score-card" aria-labelledby="a-title">
+<div class="row"><h3 id="a-title">A · Mechanism</h3><strong id="a-value"></strong></div>
+<p>Two compounds can look different and still have similar effects on cells. I looked for two clues.</p>
+<h4>1. Which targets might it affect?</h4>
+<p>Models use chemical structure to predict effects on ten targets, such as enzymes. PRISM rewards activity across groups involved in energy use, stress responses and protein regulation.</p>
+<div id="rank-signal"></div>
+<h4>2. Do the same genes change?</h4>
+<p>I built a 33-profile resveratrol query from neural and muscle cell models and searched 33,608 consensus chemical signatures in SigCom LINCS.</p>
+<div id="gene-signal"></div>
+<div id="a-points"></div>
+<details><summary>Calculate A step by step</summary>
+<div id="a-steps"></div></details>
+</article>
+<article class="score-card exposure" aria-labelledby="b-title">
+<div class="row"><h3 id="b-title">B · Exposure</h3><strong id="b-value"></strong></div>
+<p>Could a mammal absorb and retain it? I weighted eight traits (seven active in the zero-phenol discovery group, where the 22% phenolic rule is 1.00 for all 5,865 entries), then applied three risk/alert multipliers.</p>
+<div id="weights"></div>
+<p class="hint">The filled part shows how much of each weight the compound earned. The nominal weights add to 100% (Phase II also enters brain-related properties at 8% ÷ 5 = 1.6%, for 23.6% nominal weight across the full catalog).</p>
+<div id="adjustments"></div>
+<details><summary>Calculate B step by step</summary>
+<div id="b-steps"></div></details>
+</article>
+</div>
+<div class="joint-example" id="joint-example"></div>
+<p id="example-limit" class="hint" hidden><b>Why 0.8333 is a relative score, not %F.</b> The <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9de82310-70e8-47b9-b1fc-6c6848b99455" target="_blank" rel="noopener">ramelteon FDA label</a> reports ≥84% GI absorption but 1.8% unchanged oral bioavailability due to first-pass CYP1A2 oxidation (producing the active CNS metabolite M-II); the Caco-2 and BBB values above are model predictions rather than speed-of-entry measurements. Because Axis B weights phenolic Phase II resistance at 22% and Phase I HLM clearance at 12%, high-CYP1A2 substrates can still rank high.</p>
+<p class="hint">The ranking uses the frozen saved A and B scores (verified across all 6,625 rows in <code>scripts/verify.js</code>). Rounded display inputs can tie on R or sit on a 0.65 / 0.85 cutoff, so the walkthrough shows the exact feasible interval. Neither score establishes clinical safety or internal worm delivery.</p>
+
+<section class="panel sensitivity" id="sensitivity" aria-labelledby="sens-title">
+<div class="kicker">Sensitivity &amp; design-constant audit · 289 zero-DMSO eligible compounds</div>
+<div class="subhead"><h3 id="sens-title">Would reasonable changes to PRISM’s hand-set constants change our three nominees?</h3><button id="sens-reset" class="textbtn">Reset to frozen v0.6.6</button></div>
+<p>PRISM’s weights and thresholds were fixed heuristically before testing, not fitted to worm outcomes. Perturb the geometric-mean balance exponent α, the L1000 saturation divisor D, replace the discontinuous DILI (0.65) and hERG (0.85) steps with continuous piecewise-linear ramps, or zero all unmeasured L1000 structure fallbacks across the 289 eligible non-resveratrol candidates (with memantine set aside).</p>
+<div class="sens-controls">
+<div><span class="sens-label">Axis balance exponent α: A<sup>α</sup> × B<sup>1−α</sup></span>
+<div class="seg" id="sens-alpha" role="group" aria-label="Geometric mean exponent alpha">
+<button data-alpha="0.35" aria-pressed="false">0.35</button>
+<button data-alpha="0.4" aria-pressed="false">0.40</button>
+<button data-alpha="0.5" aria-pressed="true">0.50 · Frozen</button>
+<button data-alpha="0.6" aria-pressed="false">0.60</button>
+<button data-alpha="0.65" aria-pressed="false">0.65</button>
+</div></div>
+<div><span class="sens-label">Expression saturation divisor: L = clip(z ÷ D)</span>
+<div class="seg" id="sens-div" role="group" aria-label="L1000 divisor D">
+<button data-div="10" aria-pressed="true">D = 10 · Frozen</button>
+<button data-div="12" aria-pressed="false">D = 12</button>
+<button data-div="15" aria-pressed="false">D = 15</button>
+</div></div>
+<div><span class="sens-label">DILI &amp; hERG risk multipliers</span>
+<div class="seg" id="sens-pen" role="group" aria-label="Risk penalty continuity">
+<button data-pen="step" aria-pressed="true">Frozen thresholds</button>
+<button data-pen="smooth" aria-pressed="false">Continuous ramps</button>
+</div></div>
+<div><span class="sens-label">Unmeasured L1000 fallbacks (3,158 unprofiled)</span>
+<div class="seg" id="sens-fb" role="group" aria-label="Unmeasured L1000 fallback handling">
+<button data-fb="shrunk" aria-pressed="true">Frozen (×0.0299)</button>
+<button data-fb="zero" aria-pressed="false">Zeroed (z = 0)</button>
+</div></div>
+</div>
+<div id="sens-status" class="sens-status" aria-live="polite"></div>
+<div class="scroll"><table id="sens-table" class="ranked"><caption class="sr">Top five eligible non-hit candidates under the selected formula perturbation</caption><thead><tr><th>Rank</th><th>Candidate</th><th>Perturbed A</th><th>Perturbed B</th><th>Combined</th><th>Frozen status</th></tr></thead><tbody id="sens-rows"></tbody></table></div>
+<p class="hint"><b>Shortlist variance &amp; saturation check.</b> Of the 30 frozen shortlist finalists, 28 have measured L1000 profiles, but only <b>9 of 30</b> saturate at L = 1.000 (21 span z = −7.93 to +8.48). Within the shortlist, Mechanism A contributes slightly <i>more</i> variance to log(Joint) than Exposure B (Var[0.5 ln A] = 0.00373, SD(A) = 0.0824 vs. Var[0.5 ln B] = 0.00220, SD(B) = 0.0695). Replacing noisy-OR with a 50/50 linear average 0.5(R + L) ≥ 0.55 retains 14 of 30 shortlist compounds (capping L = 0 entries at 0.50).</p>
+</section>
+
+<h3 class="more-methods">Data and scoring rules</h3>
+<details id="data-sources"><summary>Where did the data come from?</summary>
+<dl class="data-list">
+<dt>Starting list</dt><dd>The <a href="https://repo-hub.broadinstitute.org/repurposing/" target="_blank" rel="noopener">Broad Drug Repurposing Hub</a> (<a href="https://pubmed.ncbi.nlm.nih.gov/28388612/" target="_blank" rel="noopener">Corsello et al. 2017</a>, expanded Hub release) supplied compound names and structures. Stripping salts to the largest covalent fragment and deduplicating on the first 14 InChIKey characters (<code>inchikey14</code>) yielded 6,625 distinct parent skeletons (catalog SHA-256 <code>8827f846…</code>).</dd>
+<dt>A · Targets</dt><dd><a href="https://pubchem.ncbi.nlm.nih.gov/docs/bioassays" target="_blank" rel="noopener">PubChem BioAssay</a> aggregates experiments from ChEMBL, BindingDB, Tox21 and other screens, supplemented with structure-checked paper and patent records. Earlier single-target GSK3β exact-IC<sub>50</sub> Ridge prototyping on a strictly metadata-filtered 17-compound ChEMBL subset failed to rank an inspected 48-compound oxazole series (<a href="https://doi.org/10.1021/acs.jmedchem.9b01030" target="_blank" rel="noopener">Bernard-Gauthier et al. 2019</a>; OCM-44 reported 2.5 nM [rounded to 2 nM in internal summary] vs. 2,582 nM predicted; ρ = −0.046), motivating PRISM’s 10-target classification ensemble.</dd>
+<dt>A · Genes</dt><dd><a href="https://maayanlab.cloud/sigcom-lincs/" target="_blank" rel="noopener">SigCom LINCS</a> supplied 33 active-dose resveratrol perturbation profiles in neural and muscle cell models to build the query, searched against the 33,608-compound <code>l1000_mean_cp</code> consensus library (which averages each compound’s available human cell-line profiles). Matching used catalog names first (3,315), then Broad IDs (152), covering 3,467 compounds.</dd>
+<dt>B · Absorption and risks</dt><dd><a href="https://tdcommons.ai/single_pred_tasks/adme/" target="_blank" rel="noopener">Therapeutics Data Commons</a> supplied Oral Bioavailability_Ma (640 drugs; internal scaffold AUROC 0.7027; 0.7749 on 137 unseen external DrugBank drug scaffolds), HIA_Hou (578 drugs; Hou et al. 2007 SVM dataset) and BBB_Martins (<a href="https://pubmed.ncbi.nlm.nih.gov/22612593/" target="_blank" rel="noopener">Martins et al. 2012</a>; 1,975 TDC drugs / 2,030 modeled release rows), plus <a href="https://tdcommons.ai/single_pred_tasks/tox/" target="_blank" rel="noopener">toxicity datasets</a> for DILI (475 drugs) and hERG (648 TDC drugs / 655 modeled rows).</dd>
+<dt>B · Transport and clearance</dt><dd><a href="https://huggingface.co/datasets/openadmet/openadmet-expansionrx-challenge-train-data" target="_blank" rel="noopener">OpenADMET ExpansionRx</a> supplied Caco-2 Papp and HLM CLint (mL/min/kg; 3,759 modeled train/calibration/test rows, expanding an earlier 2,923-compound strict development curation). <a href="https://github.com/theochem/B3DB" target="_blank" rel="noopener">B3DB</a> supplied continuous logBB ratios. <a href="https://github.com/molecularinformatics/Computational-ADME" target="_blank" rel="noopener">Biogen</a> (<a href="https://pubmed.ncbi.nlm.nih.gov/37163689/" target="_blank" rel="noopener">Fang et al. 2023</a>) supplied MDR1-MDCK efflux-ratio (ER) measurements (<a href="https://pubmed.ncbi.nlm.nih.gov/16239398/" target="_blank" rel="noopener">Summerfield et al. 2006</a>; ASAP OpenADMET provided auxiliary MDCK permeability checks rather than ER).</dd>
+<dt>Separate checks &amp; label hygiene</dt><dd>Recorded Selleck water/ethanol flags defined zero-DMSO stock eligibility (excluding DMSO because 1–2% DMSO itself delays worm Aβ paralysis; <a href="https://pubmed.ncbi.nlm.nih.gov/34733055/" target="_blank" rel="noopener">Sadananda et al. 2021</a>). Known worm-hit identities (except the resveratrol reference anchor) were used before fitting to exclude worm hits from target and expression-fallback training sets; paralysis labels were never used as prediction targets for A or B. Separate whole-worm accumulation model C (trained on a filtered ~480-compound subset of the &gt;1,000-molecule screen in <a href="https://pubmed.ncbi.nlm.nih.gov/20512140/" target="_blank" rel="noopener">Burns et al. 2010</a>) carries zero weight in Joint.</dd>
+</dl></details>
+<details><summary>How do ten target predictions become one rank, and are they conserved in worms?</summary>
+<p>I organized ten resveratrol-linked targets into three functional modules and retained only the single strongest weighted signal (<code>max</code>) per module to limit serial pathway double-counting. Six targets have clear <i>C. elegans</i> orthologues, one has a functional analogue, two lack an established worm orthologue, and BACE1 is weighted minimally because CL2006 expresses Aβ<sub>3–42</sub> without β-secretase processing:</p>
+<dl class="data-list">
+<dt>Energy regulation (E · 44%)</dt><dd>AMPK activation 1.00 (worm <code>aak-1/aak-2</code>; indirect Ca<sup>2+</sup>/CaMKKβ activation in <a href="https://pubmed.ncbi.nlm.nih.gov/20080969/" target="_blank" rel="noopener">Vingtdeux et al. 2010</a>), PDE4D inhibition 0.90 (<code>pde-4</code>; ~14 µM resveratrol inhibition in <a href="https://pubmed.ncbi.nlm.nih.gov/22304986/" target="_blank" rel="noopener">Park et al. 2012</a>; cognition rationale in <a href="https://pubmed.ncbi.nlm.nih.gov/20081859/" target="_blank" rel="noopener">Burgin et al. 2010</a>), SIRT1 activation 0.75 (<code>sir-2.1</code>)</dd>
+<dt>Stress response (D · 38%)</dt><dd>Nrf2 agonism 1.00 (functional bZIP analogue <code>skn-1</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/18342565/" target="_blank" rel="noopener">Tullet et al. 2008</a>), NQO2 inhibition 0.95 (35 nM human resveratrol K<sub>d</sub> in <a href="https://pubmed.ncbi.nlm.nih.gov/15350128/" target="_blank" rel="noopener">Buryanovskyy et al. 2004</a>; no established <i>C. elegans</i> orthologue), ESRRA agonism 0.80 (<a href="https://pubmed.ncbi.nlm.nih.gov/15016379/" target="_blank" rel="noopener">Schreiber et al. 2004</a>; no established worm orthologue)</dd>
+<dt>Protein regulation (K · 18%)</dt><dd>GSK3β inhibition 1.00 (<code>gsk-3</code>), mTOR inhibition 0.85 (<code>let-363</code>), SIRT2 modulation 0.75 (<code>sir-2.2/sir-2.3</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/17584760/" target="_blank" rel="noopener">Outeiro et al. 2007</a>), BACE1 inhibition 0.15 (human AD context only; CL2006 lacks APP β-secretase processing)</dd>
+</dl>
+<p>Each LightGBM classifier uses a 2,048-bit Morgan fingerprint (ECFP4) plus 21 RDKit 2D descriptors, with downweighted (0.30) external presumed negatives where measured inactives are scarce and 5-fold scaffold/identity routing (13,776 routed pairs of 66,250). Outputs act as uncalibrated ranking signals.</p>
+<p><b>Rescale &amp; weight.</b> Rank compounds ascending with averaged ties (<code>rank_avg</code>), divide by 6,626 (<code>n + 1</code> keeps <code>Φ⁻¹</code> finite; at n = 6,625 the 0.0001–0.9999 clip and z = 4.0 cap are non-binding safety guards since max <code>Φ⁻¹(6625/6626) = 3.61</code>) and floor below-median scores at 0. Multiply by <code>w_base</code>, <code>√(min(N_actives, 400) ÷ 400)</code> and <code>2 × max(0.05, AUROC − 0.50)</code> (note the 0.05 floor leaves weak predictors a ≥0.10 multiplier; for SIRT1 with 218 actives and 0.8479 AUROC, the combined multiplier is 0.3853).</p>
+<p><b>Combine modules.</b> Compute <code>0.44E + 0.38D + 0.18K + 0.22[√(ED) + 0.6√(EK) + 0.6√(DK)]</code> minus broad-hit penalties <code>0.65·max(0, mean₁₀ − 0.85)</code> and <code>0.55·max(0, min(s_GSK3β, s_mTOR) − 1.15)</code> (kinase selectivity context: <a href="https://pubmed.ncbi.nlm.nih.gov/17850214/" target="_blank" rel="noopener">Bain et al. 2007</a>). Including the 0.484× cross-module bonus at equal module strength (<code>1.484s</code> total), marginal module shares are <b>41.5% / 37.5% / 21.0%</b>. Divide ascending <code>rank_avg(Synergy)</code> by 6,625 so max <b>R = 1.0000</b> (resveratrol ranks 108th from the top on Synergy at 1.9036, giving R = 6,518 ÷ 6,625 = 0.98385).</p></details>
+<details><summary>How much does gene activity contribute?</summary>
+<p>Across the 33 neural/muscle resveratrol profiles, genes were ranked by <code>mean_change ÷ (SE + 0.0001)</code> and the 150 genes at each end were queried against 33,608 SigCom LINCS consensus compound signatures. Divide the signed z-score by 10 and clip to [0, 1] to obtain <b>L</b>, then fuse with <b>R</b> via noisy-OR: <b>A = 1 − (1 − 0.76R)(1 − 0.65L) = 0.76R + 0.65L − 0.494RL</b> (ceiling 0.9160; resveratrol scores 0.9117).</p>
+<p>For the 3,158 unprofiled compounds, structure-based regression had held-out scaffold Pearson r = 0.0299 (reflecting poor prediction of this single connectivity scalar from 2D fingerprints) and was multiplied by 0.0299. Zeroing all 3,158 fallback estimates leaves the 30-compound shortlist identical (among 289 eligible compounds, 28 of 196 measured [14.3%] vs. 2 of 93 unmeasured [2.2%] pass both score gates) and shifts discovery AUROC only from 0.6262 to 0.6260.</p></details>
+<details><summary>How are exposure traits scaled and weighted?</summary>
+<p>Across the full 6,625-compound catalog, the eight additive weights sum to 100% (35.6% effective weight on metabolic terms once Phase II’s 1.6% share inside the 5-part CNS rule is counted, 39.0% across three correlated GI/oral absorption measures, and 25.4% on remaining CNS distribution/efflux terms). Within the 5,865-compound zero-phenol Discovery cohort, all compounds score 1.00 on the phenolic structural rule (even though 127 carry non-phenolic UGT/SULT substrate annotations), so Discovery rankings reflect a <b>seven-trait, 78%-budget</b> score. Adapted CNS MPO keeps four Wager et al. (2010) ramps (MW, cLogP, HBD, plus trapezoidal TPSA with <code>max(0.3, S ÷ 40)</code> below 40 Å²), omitting cLogD<sub>7.4</sub> and basic pKa in favor of the Phase II term.</p>
+<p>Below, <b>clip</b> limits a value to [0, 1] and <b>log</b> denotes base 10:</p>
+<dl class="data-list" id="trait-rules"></dl>
+<p><b>Post-sum multipliers.</b> Multiply by <code>1 − 0.15d</code> for DILI probability <code>d ≤ 0.65</code> or <code>1 − 0.55d</code> for <code>d &gt; 0.65</code> (note this creates a step drop from 0.9025 to 0.6425 across 0.65, tested against a continuous ramp above); by <code>0.82</code> if hERG probability <code>h &gt; 0.85</code>; and by <code>0.25</code> if an RDKit PAINS (<a href="https://pubmed.ncbi.nlm.nih.gov/20131845/" target="_blank" rel="noopener">Baell &amp; Holloway 2010</a>) or reactive structural pattern is flagged (Brenk alerts affect Stage 2 assay eligibility).</p></details>
+<details><summary>Which data count as evidence?</summary>
+<p>The evidence ledger contains 21 positive records across 19 distinct source compounds; 19 records matched catalog <code>inchikey14</code> keys across 18 papers (thioflavin T was absent; minocycline differed in tautomer connectivity key <code>ZZZRUAITSXLWBH</code> vs. <code>DYKFCLLONBREIL</code> and falls outside the zero-phenol discovery group). Eleven positives remain in the 5,865-compound discovery cohort.</p>
+<p>Because the internal audit evaluated 174 method-by-cohort combinations (24 reproduced here) on the same small pool of literature hits, all retrospective comparisons are exploratory diagnostics rather than independent statistical confirmation. The ginkgolide A link points to <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6674971/" target="_blank" rel="noopener">Wu et al., Table 2</a> (PMID 17167099, CL4176).</p></details>
+<details><summary>How can I check the calculations?</summary>
+<p>PRISM v0.6.6 pins frozen model snapshot <code>28987e2</code> from the <a target="_blank" rel="noopener" href="https://github.com/sadiehertzig/prism-pipeline">public Python ML pipeline</a>, master catalog CSV SHA-256 <code>8827f846d6d48a954e19b6bc1d3924163d6d344684d3a4af2f0953776825f2b8</code>, embedded viewer snapshot SHA-256 <code>40ebf732…</code> and explanatory input array SHA-256 <code>d00028f0…</code>. Offline suite <code>node scripts/verify.js</code> verifies noisy-OR Axis A and Exposure B across all 6,625 rows, all six worked examples, 24 benchmark comparisons and the perturbation invariants above; <code>python3 scripts/verify_intervals.py</code> reproduces all 24 bootstrap AUROC intervals (2,000 hit resamples), the 10,000-draw paired AUROC-difference interval and the top-5% enrichment interval.</p>
+<p>Compound drawings show the desalted parent connectivity scored by PRISM; stereochemistry, salt form and aqueous/ethanolic solubility are verified at reagent procurement. Raw licensed databases and sealed Group A–F blinding assignments remain outside these public repositories.</p>
+<div class="actions"><button id="all-csv">Download full catalog ↓</button><a target="_blank" rel="noopener" href="https://github.com/sadiehertzig/prism-pipeline">Python pipeline ↗</a><a target="_blank" rel="noopener" href="https://github.com/sadiehertzig/prism-demo">Demo &amp; audit repo ↗</a></div></details>
+</section></main>
+<footer><div class="wrap"><span>PRISM &nbsp; / &nbsp; Sadie Hertzig</span><a href="#main">Back to top ↑</a></div></footer>
+<script type="text/plain" id="licenses">{{LICENSES}}</script>
+<script type="application/json" id="snapshot">{{DATA}}</script>
+<script type="application/json" id="score-inputs">{{INPUTS}}</script>
+<script>
+{{MODEL}}
+{{CALCS}}
+{{VIEW}}
+</script></body></html>
